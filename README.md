@@ -511,3 +511,12 @@ More details on [Metrics](tools/pika_exporter/README.md).
 ![](docs/images/pika-wechat.png)
 
 * [Slack Channel](https://join.slack.com/t/w1687838400-twm937235/shared_invite/zt-1y72dch5d-~9CuERHYUSmfeJZh32Z~qQ)
+
+## Software Bill of Materials (SBOM)
+
+本项目公开 CycloneDX 格式的 SBOM：
+
+- [SBOM 文件](./sbom/bom.cyclonedx.json)
+- [SBOM 说明](./sbom/README.md)
+
+该 SBOM 对应当前仓库版本，包含仓库中 Go 模块声明的直接和间接依赖。C++ 构建环境依赖因仓库未提供统一锁文件，未在此文件中推断固定版本。
