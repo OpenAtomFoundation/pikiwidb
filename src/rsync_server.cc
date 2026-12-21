@@ -193,6 +193,7 @@ void RsyncServerConn::HandleFileRsyncRequest(void* arg) {
    LOG(WARNING) << "cannot find db for db_name: " << db_name;
    response.set_code(RsyncService::kErr);
    RsyncWriteResp(response, conn);
+   return;
   }
 
   const std::string filepath = db->bgsave_info().path + "/" + filename;

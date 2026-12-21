@@ -392,6 +392,8 @@ void PikaReplServerConn::HandleRemoveSlaveNodeRequest(void* arg) {
       g_pika_rm->GetSyncMasterDBByName(DBInfo(db_name));
   if (!master_db) {
     LOG(WARNING) << "Sync Master DB: " << db_name << ", NotFound";
+    conn->NotifyClose();
+    return;
   }
   Status s = master_db->RemoveSlaveNode(node.ip(), node.port());
 
