@@ -457,7 +457,6 @@ bool DB::TryUpdateMasterOffset() {
       g_pika_rm->GetSyncSlaveDBByName(DBInfo(db_name_));
   if (!slave_db) {
     LOG(ERROR) << "Slave DB: " << db_name_ << " not exist";
-    slave_db->SetReplState(ReplState::kError);
     return false;
   }
 

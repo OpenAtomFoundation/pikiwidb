@@ -499,6 +499,7 @@ Status PikaServer::DoSameThingEveryDB(const TaskType& type) {
         if (!slave_db) {
           LOG(WARNING) << "Slave DB: " << db_item.second->GetDBName() << ":"
                        << " Not Found";
+          break;
         }
         slave_db->SetReplState(ReplState::kNoConnect);
         break;
