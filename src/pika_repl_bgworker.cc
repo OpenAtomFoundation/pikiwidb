@@ -200,6 +200,7 @@ int PikaReplBgWorker::HandleWriteBinlog(net::RedisParser* parser, const net::Red
       g_pika_rm->GetSyncMasterDBByName(DBInfo(worker->db_name_));
   if (!db) {
     LOG(WARNING) << worker->db_name_ << "Not found.";
+    return -1;
   }
 
   db->ConsensusProcessLeaderLog(c_ptr, worker->binlog_item_);
